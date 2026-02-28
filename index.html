@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELOCE — Future of Motion</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ─── CURSOR ──────────────────────────────────────────────────── -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- ─── NAV ─────────────────────────────────────────────────────── -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-logo">VELOCE</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Reserve Now</a>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────────────────────── -->
+  <section class="hero" id="hero">
+
+    <!-- Layered parallax backgrounds -->
+    <div class="hero-bg-layer layer-1"></div>
+    <div class="hero-bg-layer layer-2"></div>
+    <div class="hero-bg-layer layer-3"></div>
+
+    <!-- Noise grain overlay -->
+    <div class="grain"></div>
+
+    <!-- Grid lines -->
+    <div class="grid-lines">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Hero content -->
+    <div class="hero-content">
+      <p class="hero-eyebrow" id="hero-eyebrow">
+        <span>2025</span><span class="dot">·</span><span>NEXT GEN</span>
+      </p>
+
+      <h1 class="hero-headline" id="hero-headline" aria-label="Welcome To Future">
+        <!-- Letters injected by JS -->
+      </h1>
+
+      <p class="hero-sub" id="hero-sub">
+        Precision-engineered for those who<br>refuse to be ordinary.
+      </p>
+
+      <!-- Stats -->
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat">
+          <span class="stat-num" data-target="98">0</span><span class="stat-sym">%</span>
+          <p class="stat-label">Client Satisfaction</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="250">0</span><span class="stat-sym">+</span>
+          <p class="stat-label">Projects Delivered</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="5">0</span><span class="stat-sym">+</span>
+          <p class="stat-label">Years Experience</p>
+        </div>
+      </div>
+
+      <div class="hero-actions" id="hero-actions">
+        <a href="#scroll-scene" class="btn-primary">Explore Now</a>
+        <a href="#about" class="btn-ghost">Watch Film ↗</a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" id="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>SCROLL</span>
+    </div>
+
+  </section>
+
+  <!-- ─── SCROLL SCENE (MAIN ANIMATION) ──────────────────────────── -->
+  <section class="scroll-scene" id="scroll-scene">
+    <div class="scene-sticky">
+
+      <div class="scene-bg"></div>
+
+      <!-- Parallax depth layers -->
+      <div class="parallax-layer p-back" id="p-back"></div>
+      <div class="parallax-layer p-mid" id="p-mid"></div>
+
+      <!-- The main car SVG / visual element -->
+      <div class="car-wrap" id="car-wrap">
+        <div class="car-shadow"></div>
+        <svg class="car-svg" id="car-svg" viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" aria-label="Concept Car">
+          <!-- Ground reflection -->
+          <ellipse cx="450" cy="310" rx="380" ry="18" fill="url(#reflGrad)" opacity="0.35"/>
+
+          <!-- Body lower -->
+          <path d="M80 245 Q160 260 450 268 Q740 260 820 245 L830 230 Q800 210 760 205 L650 200 Q600 160 550 140 L420 130 Q360 130 310 148 L230 175 Q180 185 120 210 L80 245Z"
+                fill="url(#bodyGrad)" />
+
+          <!-- Body upper -->
+          <path d="M230 175 Q270 135 330 118 L500 110 Q570 112 620 138 L700 170 Q735 185 760 205 L650 200 Q600 160 550 140 L420 130 Q360 130 310 148 Z"
+                fill="url(#roofGrad)" />
+
+          <!-- Windshield -->
+          <path d="M305 150 Q330 118 410 108 L510 108 Q570 112 610 138 L660 170 Q620 165 550 162 L400 158 Z"
+                fill="url(#glassGrad)" opacity="0.75"/>
+
+          <!-- Rear window -->
+          <path d="M230 177 Q260 148 300 133 L300 150 L255 178 Z"
+                fill="url(#glassGrad)" opacity="0.6"/>
+
+          <!-- Door line detail -->
+          <path d="M200 230 Q450 238 750 228" stroke="#ffffff18" stroke-width="1" fill="none" stroke-linecap="round"/>
+
+          <!-- Side intake -->
+          <path d="M148 215 Q165 208 190 212 L190 225 Q165 225 148 220Z" fill="#0a0a0a" opacity="0.8"/>
+
+          <!-- Front intake -->
+          <path d="M82 245 Q90 232 110 225 L130 250 Q105 255 82 252Z" fill="#0a0a0a" opacity="0.9"/>
+
+          <!-- Headlight L -->
+          <path d="M88 238 L108 230 L120 240 L100 246Z" fill="url(#lightGrad)" />
+          <path d="M92 237 L115 230 L118 234 L94 241Z" fill="white" opacity="0.9"/>
+
+          <!-- Headlight R -->
+          <path d="M812 238 L792 230 L780 240 L800 246Z" fill="url(#lightGrad)" />
+          <path d="M808 237 L785 230 L782 234 L806 241Z" fill="white" opacity="0.9"/>
+
+          <!-- Rear light strip -->
+          <rect x="808" y="215" width="15" height="40" rx="3" fill="url(#rearLightGrad)"/>
+
+          <!-- Wheels -->
+          <!-- Front wheel -->
+          <circle cx="210" cy="268" r="52" fill="#111"/>
+          <circle cx="210" cy="268" r="44" fill="url(#rimGrad)"/>
+          <circle cx="210" cy="268" r="28" fill="#0d0d0d"/>
+          <circle cx="210" cy="268" r="22" fill="url(#rimCenter)"/>
+          <!-- Spokes -->
+          <g stroke="#c0c0c060" stroke-width="2">
+            <line x1="210" y1="246" x2="210" y2="258"/>
+            <line x1="210" y1="278" x2="210" y2="290"/>
+            <line x1="188" y1="268" x2="200" y2="268"/>
+            <line x1="220" y1="268" x2="232" y2="268"/>
+            <line x1="195" y1="253" x2="203" y2="261"/>
+            <line x1="217" y1="275" x2="225" y2="283"/>
+            <line x1="225" y1="253" x2="217" y2="261"/>
+            <line x1="203" y1="275" x2="195" y2="283"/>
+          </g>
+          <circle cx="210" cy="268" r="6" fill="#e0e0e0"/>
+
+          <!-- Rear wheel -->
+          <circle cx="680" cy="268" r="52" fill="#111"/>
+          <circle cx="680" cy="268" r="44" fill="url(#rimGrad2)"/>
+          <circle cx="680" cy="268" r="28" fill="#0d0d0d"/>
+          <circle cx="680" cy="268" r="22" fill="url(#rimCenter)"/>
+          <g stroke="#c0c0c060" stroke-width="2">
+            <line x1="680" y1="246" x2="680" y2="258"/>
+            <line x1="680" y1="278" x2="680" y2="290"/>
+            <line x1="658" y1="268" x2="670" y2="268"/>
+            <line x1="690" y1="268" x2="702" y2="268"/>
+            <line x1="665" y1="253" x2="673" y2="261"/>
+            <line x1="687" y1="275" x2="695" y2="283"/>
+            <line x1="695" y1="253" x2="687" y2="261"/>
+            <line x1="673" y1="275" x2="665" y2="283"/>
+          </g>
+          <circle cx="680" cy="268" r="6" fill="#e0e0e0"/>
+
+          <!-- Roof accent line -->
+          <path d="M310 130 Q430 120 560 130 Q600 140 640 158" stroke="url(#accentLine)" stroke-width="1.5" fill="none" opacity="0.8"/>
+
+          <!-- Gradient defs -->
+          <defs>
+            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1a1a2e"/>
+              <stop offset="40%" stop-color="#16213e"/>
+              <stop offset="100%" stop-color="#0f3460"/>
+            </linearGradient>
+            <linearGradient id="roofGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0f0f23"/>
+              <stop offset="100%" stop-color="#1a1a3e"/>
+            </linearGradient>
+            <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4fc3f7" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#81d4fa" stop-opacity="0.15"/>
+            </linearGradient>
+            <radialGradient id="rimGrad" cx="40%" cy="35%">
+              <stop offset="0%" stop-color="#888"/>
+              <stop offset="60%" stop-color="#333"/>
+              <stop offset="100%" stop-color="#111"/>
+            </radialGradient>
+            <radialGradient id="rimGrad2" cx="40%" cy="35%">
+              <stop offset="0%" stop-color="#999"/>
+              <stop offset="60%" stop-color="#444"/>
+              <stop offset="100%" stop-color="#111"/>
+            </radialGradient>
+            <radialGradient id="rimCenter" cx="50%" cy="50%">
+              <stop offset="0%" stop-color="#666"/>
+              <stop offset="100%" stop-color="#222"/>
+            </radialGradient>
+            <linearGradient id="lightGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#64b5f6"/>
+              <stop offset="100%" stop-color="#e3f2fd"/>
+            </linearGradient>
+            <linearGradient id="rearLightGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e53935"/>
+              <stop offset="100%" stop-color="#b71c1c"/>
+            </linearGradient>
+            <linearGradient id="reflGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1a1a3e" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#0f3460" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#1a1a3e" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4fc3f7" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#4fc3f7"/>
+              <stop offset="100%" stop-color="#4fc3f7" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- Motion blur streaks -->
+        <div class="speed-lines" id="speed-lines">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Scene text overlays -->
+      <div class="scene-text-wrap">
+        <div class="scene-text" id="scene-text-1">
+          <p class="scene-label">ACT I</p>
+          <h2>Born to<br><em>Dominate</em></h2>
+        </div>
+        <div class="scene-text" id="scene-text-2">
+          <p class="scene-label">ACT II</p>
+          <h2>Pure<br><em>Velocity</em></h2>
+        </div>
+        <div class="scene-text" id="scene-text-3">
+          <p class="scene-label">ACT III</p>
+          <h2>The<br><em>Future</em></h2>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="scene-progress">
+        <div class="scene-progress-fill" id="scene-progress-fill"></div>
+      </div>
+
+      <!-- Speed readout HUD -->
+      <div class="hud" id="hud">
+        <div class="hud-item">
+          <span class="hud-val" id="hud-speed">000</span>
+          <span class="hud-label">km/h</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-val" id="hud-gear">N</span>
+          <span class="hud-label">GEAR</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ────────────────────────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-left">
+        <p class="section-tag reveal-up">/ About</p>
+        <h2 class="about-headline reveal-up">We build machines that<br><span class="outline-text">feel alive.</span></h2>
+        <p class="about-body reveal-up">
+          VELOCE was founded on the belief that performance and beauty are not opposites — they are inevitable partners. Every curve, every component, every line of code is obsessed over until it's perfect.
+        </p>
+        <a href="#" class="btn-primary reveal-up">Our Story</a>
+      </div>
+      <div class="about-right reveal-right">
+        <div class="about-card">
+          <div class="about-card-inner">
+            <div class="about-stat-big">
+              <span class="counter-big" data-target="12">0</span><span>B+</span>
+              <p>Revenue Generated</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-img-block">
+          <div class="about-img-placeholder"></div>
+          <div class="about-img-label">Munich HQ · 2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FEATURES ─────────────────────────────────────────────────── -->
+  <section class="features" id="features">
+    <div class="features-header">
+      <p class="section-tag reveal-up">/ Features</p>
+      <h2 class="reveal-up">Engineered beyond<br>expectations.</h2>
+    </div>
+
+    <div class="features-grid">
+      <div class="feat-card reveal-up" style="--delay:0s">
+        <div class="feat-icon">⚡</div>
+        <h3>Electric Powertrain</h3>
+        <p>0–100 km/h in 2.4 seconds. 800V ultra-fast charging. Range that makes anxiety obsolete.</p>
+        <span class="feat-num">01</span>
+      </div>
+      <div class="feat-card reveal-up" style="--delay:0.1s">
+        <div class="feat-icon">🧠</div>
+        <h3>Neural Drive AI</h3>
+        <p>Level 4 autonomous capability with real-time environment mapping and predictive path analysis.</p>
+        <span class="feat-num">02</span>
+      </div>
+      <div class="feat-card reveal-up" style="--delay:0.2s">
+        <div class="feat-icon">🌊</div>
+        <h3>Fluid Aerodynamics</h3>
+        <p>Cd 0.19. Active aero surfaces that respond to speed, cornering force, and braking demands.</p>
+        <span class="feat-num">03</span>
+      </div>
+      <div class="feat-card reveal-up" style="--delay:0.3s">
+        <div class="feat-icon">🔮</div>
+        <h3>Crystal Cockpit</h3>
+        <p>OLED curved display array. Haptic controls. AR heads-up projection on the windshield.</p>
+        <span class="feat-num">04</span>
+      </div>
+      <div class="feat-card reveal-up feat-card--wide" style="--delay:0.4s">
+        <div class="feat-wide-content">
+          <div>
+            <div class="feat-icon">🛰️</div>
+            <h3>Over-the-Air Evolution</h3>
+            <p>Your car gets smarter every night. Performance updates, new features, and refined intelligence — delivered while you sleep.</p>
+          </div>
+          <div class="feat-big-num">05</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MARQUEE ───────────────────────────────────────────────────── -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track">
+      <span>VELOCE</span><span>·</span>
+      <span>PURE SPEED</span><span>·</span>
+      <span>NEXT GEN</span><span>·</span>
+      <span>ZERO COMPROMISE</span><span>·</span>
+      <span>VELOCE</span><span>·</span>
+      <span>PURE SPEED</span><span>·</span>
+      <span>NEXT GEN</span><span>·</span>
+      <span>ZERO COMPROMISE</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────────────── -->
+  <footer class="footer" id="contact">
+    <div class="footer-top">
+      <div class="footer-logo reveal-up">VELOCE</div>
+      <p class="footer-tagline reveal-up">The future doesn't wait.</p>
+      <a href="#" class="btn-primary reveal-up">Reserve Your Unit</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p>© 2025 VELOCE MOTORS. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Press</a>
+        <a href="#">Careers</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
